@@ -341,3 +341,224 @@ def write_report(report_content, output_path):
     except IOError as e:
         print(f"Error writing report: {e}")
         return False
+
+
+# ============================================================
+# TASK 4.1: GENERATE COMPREHENSIVE SALES REPORT
+# ============================================================
+
+def generate_sales_report(transactions, enriched_transactions=None, output_file='output/sales_report.txt'):
+    """
+    Generates a comprehensive formatted text report.
+
+    Args:
+        transactions (list): List of valid transaction dictionaries
+        enriched_transactions (list): List of enriched transactions (optional)
+        output_file (str): Output file path
+
+    Returns:
+        bool: True if successful, False otherwise
+
+    Report Sections:
+        1. HEADER - Title, date, records count
+        2. OVERALL SUMMARY - Revenue, transactions, avg order value, date range
+        3. REGION-WISE PERFORMANCE - Sales by region with percentages
+        4. TOP 5 PRODUCTS - By revenue
+        5. TOP 5 CUSTOMERS - By total spent
+        6. DAILY SALES TREND - Date-wise breakdown
+        7. PRODUCT PERFORMANCE ANALYSIS - Best day, low performers, avg per region
+        8. API ENRICHMENT SUMMARY - Enrichment stats
+    """
+    from datetime import datetime
+
+    # Import data processor functions
+    from utils.data_processor import (
+        calculate_total_revenue,
+        region_wise_sales,
+        get_top_products,
+        customer_analysis,
+        daily_sales_trend,
+        find_peak_sales_day,
+        low_performing_products
+    )
+
+    # Calculate all metrics
+    total_revenue = calculate_total_revenue(transactions)
+    total_transactions = len(transactions)
+    avg_order_value = total_revenue / total_transactions if total_transactions > 0 else 0
+
+    # Get date range
+    dates = [txn['Date'] for txn in transactions]
+    min_date = min(dates) if dates else 'N/A'
+    max_date = max(dates) if dates else 'N/A'
+
+    # Get analysis data
+    regions = region_wise_sales(transactions)
+    top_products = get_top_products(transactions, top_n=5)
+    customers = customer_analysis(transactions)
+    daily_trend = daily_sales_trend(transactions)
+    peak_day = find_peak_sales_day(transactions)
+    low_performers = low_performing_products(transactions, threshold=10)
+
+    # Build report lines
+    lines = []
+
+    # =========================================================
+    # SECTION 1: HEADER
+    # =========================================================
+    lines.append("=" * 50)
+    lines.append("           SALES ANALYTICS REPORT")
+    lines.append(f"         Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    lines.append(f"         Records Processed: {total_transactions}")
+    lines.append("=" * 50)
+    lines.append("")
+
+    # =========================================================
+    # SECTION 2: OVERALL SUMMARY
+    # =========================================================
+    lines.append("OVERALL SUMMARY")
+    lines.append("-" * 50)
+    lines.append(f"Total Revenue:        ₹{total_revenue:,.2f}")
+    lines.append(f"Total Transactions:   {total_transactions}")
+    lines.append(f"Average Order Value:  ₹{avg_order_value:,.2f}")
+    lines.append(f"Date Range:           {min_date} to {max_date}")
+    lines.append("")
+
+    # =========================================================
+    # SECTION 3: REGION-WISE PERFORMANCE
+    # =========================================================
+    lines.append("REGION-WISE PERFORMANCE")
+    lines.append("-" * 50)
+    lines.append(f"{'Region':<10} {'Sales':>15} {'% of Total':>12} {'Transactions':>14}")
+    lines.append("-" * 50)
+
+    for region, data in regions.items():
+        sales_str = f"₹{data['total_sales']:,.2f}"
+        pct_str = f"{data['percentage']:.2f}%"
+        lines.append(f"{region:<10} {sales_str:>15} {pct_str:>12} {data['transaction_count']:>14}")
+
+    lines.append("")
+
+    # =========================================================
+    # SECTION 4: TOP 5 PRODUCTS
+    # =========================================================
+    lines.append("TOP 5 PRODUCTS (by Revenue)")
+    lines.append("-" * 50)
+    lines.append(f"{'Rank':<6} {'Product Name':<20} {'Qty Sold':>10} {'Revenue':>14}")
+    lines.append("-" * 50)
+
+    for i, (name, qty, revenue) in enumerate(top_products, start=1):
+        # Truncate long names
+        display_name = name[:18] + '..' if len(name) > 20 else name
+        revenue_str = f"₹{revenue:,.2f}"
+        lines.append(f"{i:<6} {display_name:<20} {qty:>10} {revenue_str:>14}")
+
+    lines.append("")
+
+    # =========================================================
+    # SECTION 5: TOP 5 CUSTOMERS
+    # =========================================================
+    lines.append("TOP 5 CUSTOMERS (by Total Spent)")
+    lines.append("-" * 50)
+    lines.append(f"{'Rank':<6} {'Customer ID':<15} {'Total Spent':>15} {'Order Count':>12}")
+    lines.append("-" * 50)
+
+    # Get top 5 customers
+    customer_list = list(customers.items())[:5]
+    for i, (cust_id, data) in enumerate(customer_list, start=1):
+        spent_str = f"₹{data['total_spent']:,.2f}"
+        lines.append(f"{i:<6} {cust_id:<15} {spent_str:>15} {data['purchase_count']:>12}")
+
+    lines.append("")
+
+    # =========================================================
+    # SECTION 6: DAILY SALES TREND
+    # =========================================================
+    lines.append("DAILY SALES TREND")
+    lines.append("-" * 50)
+    lines.append(f"{'Date':<12} {'Revenue':>15} {'Transactions':>14} {'Unique Customers':>18}")
+    lines.append("-" * 50)
+
+    for date, data in daily_trend.items():
+        revenue_str = f"₹{data['revenue']:,.2f}"
+        lines.append(f"{date:<12} {revenue_str:>15} {data['transaction_count']:>14} {data['unique_customers']:>18}")
+
+    lines.append("")
+
+    # =========================================================
+    # SECTION 7: PRODUCT PERFORMANCE ANALYSIS
+    # =========================================================
+    lines.append("PRODUCT PERFORMANCE ANALYSIS")
+    lines.append("-" * 50)
+
+    # Best selling day
+    if peak_day[0]:
+        lines.append(f"Best Selling Day:     {peak_day[0]}")
+        lines.append(f"  - Revenue:          ₹{peak_day[1]:,.2f}")
+        lines.append(f"  - Transactions:     {peak_day[2]}")
+    lines.append("")
+
+    # Low performing products
+    lines.append("Low Performing Products (Qty < 10):")
+    if low_performers:
+        for name, qty, revenue in low_performers[:5]:
+            lines.append(f"  - {name}: {qty} units (₹{revenue:,.2f})")
+    else:
+        lines.append("  None")
+    lines.append("")
+
+    # Average transaction value per region
+    lines.append("Average Transaction Value per Region:")
+    for region, data in regions.items():
+        if data['transaction_count'] > 0:
+            avg_txn = data['total_sales'] / data['transaction_count']
+            lines.append(f"  - {region}: ₹{avg_txn:,.2f}")
+
+    lines.append("")
+
+    # =========================================================
+    # SECTION 8: API ENRICHMENT SUMMARY
+    # =========================================================
+    lines.append("API ENRICHMENT SUMMARY")
+    lines.append("-" * 50)
+
+    if enriched_transactions:
+        # Count matches
+        matched = sum(1 for txn in enriched_transactions if txn.get('API_Match', False))
+        not_matched = len(enriched_transactions) - matched
+        success_rate = (matched / len(enriched_transactions) * 100) if enriched_transactions else 0
+
+        lines.append(f"Total Products Enriched:  {matched}")
+        lines.append(f"Products Not Matched:     {not_matched}")
+        lines.append(f"Success Rate:             {success_rate:.2f}%")
+        lines.append("")
+
+        # List products that couldn't be enriched (first 10)
+        if not_matched > 0:
+            lines.append("Products Not Enriched (first 10):")
+            unmatched_products = set()
+            for txn in enriched_transactions:
+                if not txn.get('API_Match', False):
+                    unmatched_products.add(txn.get('ProductName', 'Unknown'))
+                if len(unmatched_products) >= 10:
+                    break
+            for product in list(unmatched_products)[:10]:
+                lines.append(f"  - {product}")
+    else:
+        lines.append("No enrichment data available.")
+        lines.append("Run API enrichment to see this section.")
+
+    lines.append("")
+
+    # =========================================================
+    # FOOTER
+    # =========================================================
+    lines.append("=" * 50)
+    lines.append("              END OF REPORT")
+    lines.append("=" * 50)
+
+    # Join all lines
+    report_content = '\n'.join(lines)
+
+    # Write to file
+    return write_report(report_content, output_file)
