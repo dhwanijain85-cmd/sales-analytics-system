@@ -1,0 +1,74 @@
+TransactionID|Date|ProductID|ProductName|Quantity|UnitPrice|CustomerID|Region|API_Category|API_Brand|API_Rating|API_Match
+T001|2024-12-01|P101|Laptop|2|45000.0|C001|North||||False
+T002|2024-12-01|P102|MouseWireless|5|500.0|C002|South||||False
+T003|2024-12-02|P103|Keyboard|3|1500.0|C003|East||||False
+T004|2024-12-02|P104|Monitor|1|25000.0|C004|West||||False
+T005|2024-12-03|P101|Laptop|1|45000.0|C005|North||||False
+T006|2024-12-03|P105|HeadphonesBluetooth|10|2500.0|C006|South||||False
+T007|2024-12-04|P106|USB Cable|20|150.0|C007|East||||False
+T008|2024-12-04|P107|Webcam|3|3500.0|C008|West||||False
+T009|2024-12-05|P108|Tablet|2|35000.0|C009|North||||False
+T010|2024-12-05|P102|MouseWireless|8|500.0|C010|South||||False
+T011|2024-12-06|P109|Printer|1|15000.0|C011|East||||False
+T012|2024-12-06|P110|Speaker|4|5000.0|C012|West||||False
+T013|2024-12-07|P101|Laptop|3|45000.0|C013|North||||False
+T014|2024-12-07|P111|PhoneSmart|2|55000.0|C014|South||||False
+T015|2024-12-08|P103|Keyboard|5|1500.0|C015|East||||False
+T016|2024-12-08|P112|Charger|15|800.0|C016|West||||False
+T017|2024-12-09|P104|Monitor|2|25000.0|C017|North||||False
+T018|2024-12-09|P113|Mouse Pad|25|200.0|C018|South||||False
+T019|2024-12-10|P105|HeadphonesBluetooth|6|2500.0|C019|East||||False
+T020|2024-12-10|P114|External HDD|3|8000.0|C020|West||||False
+T021|2024-12-11|P101|Laptop|1|45000.0|C021|North||||False
+T022|2024-12-11|P115|Router|2|4500.0|C022|South||||False
+T023|2024-12-12|P106|USB Cable|30|150.0|C023|East||||False
+T024|2024-12-12|P116|KeyboardMechanical|4|3500.0|C024|West||||False
+T025|2024-12-13|P108|Tablet|1|35000.0|C025|North||||False
+T026|2024-12-13|P117|WebcamHD|5|4000.0|C026|South||||False
+T027|2024-12-14|P102|MouseWireless|12|500.0|C027|East||||False
+T028|2024-12-14|P118|Monitor Stand|8|1200.0|C028|West||||False
+T029|2024-12-15|P111|PhoneSmart|1|55000.0|C029|North||||False
+T030|2024-12-15|P119|CableHDMI|20|350.0|C030|South||||False
+T031|2024-12-16|P101|Laptop|2|45000.0|C031|East||||False
+T032|2024-12-16|P120|Desk Lamp|10|1500.0|C032|West||||False
+T033|2024-12-17|P103|Keyboard|7|1500.0|C033|North||||False
+T034|2024-12-17|P104|Monitor|1|25000.0|C034|South||||False
+T035|2024-12-18|P105|HeadphonesBluetooth|4|2500.0|C035|East||||False
+T036|2024-12-18|P121|Power Bank|6|2000.0|C036|West||||False
+T037|2024-12-19|P109|Printer|2|15000.0|C037|North||||False
+T038|2024-12-19|P122|Pen Drive|50|400.0|C038|South||||False
+T039|2024-12-20|P108|Tablet|3|35000.0|C039|East||||False
+T040|2024-12-20|P123|MouseGaming|5|3000.0|C040|West||||False
+T041|2024-12-21|P101|Laptop|1|45000.0|C041|North||||False
+T042|2024-12-21|P124|Speakers2.1|3|8500.0|C042|South||||False
+T043|2024-12-22|P111|PhoneSmart|2|55000.0|C043|East||||False
+T044|2024-12-22|P125|Laptop Bag|12|1800.0|C044|West||||False
+T045|2024-12-23|P102|MouseWireless|10|500.0|C045|North||||False
+T046|2024-12-23|P126|Screen Guard|30|250.0|C046|South||||False
+T047|2024-12-24|P104|Monitor|2|25000.0|C047|East||||False
+T048|2024-12-24|P127|KeyboardWireless|6|2200.0|C048|West||||False
+T049|2024-12-25|P105|HeadphonesBluetooth|8|2500.0|C049|North||||False
+T050|2024-12-25|P128|Webcam4K|2|7500.0|C050|South||||False
+T051|2024-12-26|P101|Laptop|2|45000.0|C051|East||||False
+T052|2024-12-26|P129|USB Hub|15|600.0|C052|West||||False
+T053|2024-12-27|P108|Tablet|1|35000.0|C053|North||||False
+T054|2024-12-27|P130|Phone Case|40|350.0|C054|South||||False
+T055|2024-12-28|P103|Keyboard|4|1500.0|C055|East||||False
+T056|2024-12-28|P131|Ethernet Cable|25|200.0|C056|West||||False
+T057|2024-12-29|P111|PhoneSmart|3|55000.0|C057|North||||False
+T058|2024-12-29|P132|MousepadXL|20|500.0|C058|South||||False
+T059|2024-12-30|P104|Monitor|1|25000.0|C059|East||||False
+T060|2024-12-30|P133|Laptop Stand|5|2500.0|C060|West||||False
+T061|2024-12-31|P101|Laptop|1|45000.0|C061|North||||False
+T062|2024-12-31|P134|Surge Protector|8|1200.0|C062|South||||False
+T063|2024-12-31|P102|MouseWireless|6|500.0|C063|East||||False
+T064|2024-12-31|P135|Docking Station|2|12000.0|C064|West||||False
+T065|2024-12-31|P105|HeadphonesBluetooth|5|2500.0|C065|North||||False
+T066|2024-12-31|P136|Webcam Light|10|800.0|C066|South||||False
+T067|2024-12-31|P108|Tablet|2|35000.0|C067|East||||False
+T068|2024-12-31|P137|Phone Charger|20|450.0|C068|West||||False
+T069|2024-12-31|P109|Printer|1|15000.0|C069|North||||False
+T070|2024-12-31|P138|Cable Organizer|30|150.0|C070|South||||False
+T078|2024-12-22|P108|Tablet|2|35000.0|C078|South||||False
+T079|2024-12-23|P109|Printer|1|15000.0|C079|East||||False
+T080|2024-12-24|P110|Speaker|3|5000.0|C080|West||||False
